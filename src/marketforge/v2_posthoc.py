@@ -824,9 +824,7 @@ def _slice_targets(group: pd.DataFrame):
             ],
         ]
     ).dropna()
-    markout_mean = (
-        float(valid_markout.mean()) if len(valid_markout) else None
-    )
+    markout_mean = float(valid_markout.mean()) if len(valid_markout) else None
     adverse = pd.concat(
         [
             group.loc[_available_mask(group, "bid", "adverse"), "bid_fill_conditional_adverse"],
