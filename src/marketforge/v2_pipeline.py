@@ -430,17 +430,18 @@ def reconstruct_development_source(
 
             if event.action == "A" and event.price is not None and event.side in {"B", "A"}:
                 validation_add_counter += 1
-                top = book.top(event.side, 1)
-                if validation_add_counter % 5000 == 0 and top and top[0][0] == event.price:
-                    validation_sampled += 1
-                    validation_candidates[event.order_id] = QueueValidationCandidate(
-                        event.order_id,
-                        event.side,
-                        event.price,
-                        event.ts_event_ns,
-                        event.ts_event_ns + 10_000_000_000,
-                        OrderedDict(book.queue_at(event.side, event.price)),
-                    )
+                if validation_add_counter % 5000 == 0:
+                    top = book.top(event.side, 1)
+                    if top and top[0][0] == event.price:
+                        validation_sampled += 1
+                        validation_candidates[event.order_id] = QueueValidationCandidate(
+                            event.order_id,
+                            event.side,
+                            event.price,
+                            event.ts_event_ns,
+                            event.ts_event_ns + 10_000_000_000,
+                            OrderedDict(book.queue_at(event.side, event.price)),
+                        )
 
             try:
                 book.apply(event)
