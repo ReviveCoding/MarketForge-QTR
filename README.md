@@ -159,11 +159,18 @@ running GPU stages. Never silently substitute CPU for a GPU-required experiment.
 
 ## Quick start
 
+From the repository root, check the CLI and run the local state test on CPU.
+
 ```powershell
 .\.venv\Scripts\python.exe -m marketforge.cli --help
 .\scripts\mf.ps1 status
-.\scripts\mf.ps1 smoke
+.\.venv\Scripts\python.exe -m pytest -q tests/test_state.py
 ```
+
+`status` displays the published run record alongside the local pipeline history. A fresh
+checkout starts with an empty local history. The separate [`smoke`](src/marketforge/smoke.py)
+stage trains a model for two epochs on CUDA. It requires the prepared `train.parquet` and
+`model_validation.parquet` files under `splits/development/` in the data root.
 
 The Python-native interface is `python -m marketforge.cli <stage>` and the PowerShell-native
 wrapper is `.\scripts\mf.ps1 <stage>`. Commands that require the unpublished datasets,
@@ -186,6 +193,11 @@ research workspace where the immutable evidence is available.
 The public repository reproduces implementation-level unit tests, feature/label semantics,
 book and queue logic, dimensional accounting, grouped-window isolation, and CLI imports. It
 also publishes aggregate reports and their scientific conclusions.
+
+The legacy `freeze-final` and `final-evaluation` stages use the original private v1 protocol
+in the [workspace fingerprint](src/marketforge/finalization.py). Do not replace it with the
+[public comparison table](docs/hypotheses.md). The [v2 freeze](src/marketforge/v2_finalization.py)
+uses a separate manifest. Its original lockbox has already been evaluated once.
 
 Exact model training and final metrics require the original provider files, dataset
 fingerprints, frozen checkpoints, calibration objects, controller state, and lockbox files.
