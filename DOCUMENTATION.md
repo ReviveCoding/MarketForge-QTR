@@ -2,7 +2,7 @@
 
 ## 2026-09-27 repository reconciliation
 
-Read `MASTER_PROMPT.md`, `AGENTS.md`, and `artifacts/system/BOOTSTRAP_PRECHECK.json` completely. The repository had no implementation, virtual environment, datasets, continuity state, or Git commits. Python 3.12 is installed and selected because current official PyTorch Windows documentation does not support the bootstrap-default Python 3.13. Host `nvidia-smi` sees one RTX 4090 Laptop GPU with 16,376 MiB VRAM. No experiment result has yet been claimed.
+The repository had no implementation, virtual environment, datasets, continuity state, or Git commits. Python 3.12 is installed and selected because current official PyTorch Windows documentation does not support the bootstrap-default Python 3.13. Host `nvidia-smi` sees one RTX 4090 Laptop GPU with 16,376 MiB VRAM. No experiment result has yet been claimed.
 
 The measured C: free space was 101,894,500,352 bytes. The specification's safety reserve evaluates to 40 GiB, leaving roughly 54.9 GiB as the initial maximum discretionary budget; downloads will be smaller and progressive.
 
