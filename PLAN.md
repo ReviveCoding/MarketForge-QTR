@@ -1,6 +1,6 @@
 # MarketForge-QTR v2 correction plan
 
-Authoritative specification: `MASTER_PROMPT.md` plus the user's v2 correction and outcome-blind amendment authorization.
+See the [research charter](docs/research_charter.md) and [comparison table](docs/hypotheses.md). The v2 corrections and outcome-blind amendments are recorded below.
 
 ## Acceptance sequence and disposition
 
